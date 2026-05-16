@@ -1,0 +1,8 @@
+// pdf-parse has no official types in all versions
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const pdfParse = require("pdf-parse") as (buffer: Buffer) => Promise<{ text: string }>;
+
+export async function extractPdfText(buffer: Buffer): Promise<string> {
+  const result = await pdfParse(buffer);
+  return (result.text ?? "").trim();
+}

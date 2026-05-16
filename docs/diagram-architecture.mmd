@@ -1,0 +1,28 @@
+%% Diagrama Mermaid — exportável para PNG/SVG via https://mermaid.live
+flowchart TB
+    subgraph clients [Camada Cliente]
+        HTTP[Cliente HTTP<br/>Postman / api.http]
+    end
+
+    subgraph application [Camada Aplicação]
+        API[API REST FastAPI]
+        WRK[Worker assíncrono]
+        API -->|LPUSH job| Q[(Redis 7)]
+        Q --> WRK
+        WRK --> PDF[Extrator PDF]
+        WRK --> OCR[Tesseract OCR]
+        WRK --> PAT[Motor de padrões]
+    end
+
+    subgraph persistence [Persistência]
+        PG[(PostgreSQL 16)]
+        VOL[(Volume uploads)]
+    end
+
+    HTTP --> API
+    API --> PG
+    API --> VOL
+    WRK --> PG
+    WRK --> VOL
+    API -->|POST enrichment| XSD[Validador XSD lxml]
+    XSD --> PG
