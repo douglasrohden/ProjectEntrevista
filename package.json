@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.8.2",
-    "bullmq": "^5.52.2",
+    "bullmq": "^6.9.13",
     "ioredis": "^5.6.1",
     "next": "^15.3.2",
     "pdf-parse": "^1.1.1",
